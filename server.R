@@ -3,7 +3,17 @@ library(shinyjs)
 library(RSQLite)
 library(DBI)
 
-db_con <- dbConnect(SQLite(), dbname = here::here("study_data.db"))
+#db_con <- dbConnect(SQLite(), dbname = here::here("study_data.db"))
+
+db_con <- dbConnect(
+  RPostgres::Postgres(),
+  host     = "graphical-narratives.ctuw0usqozmq.us-east-2.rds.amazonaws.com",
+  port     = 5432,
+  dbname   = "study",
+  user     = "fbbgarciathesis",
+  password = rstudioapi::askForPassword("Database password"),
+  sslmode  = "require"
+)
 
 onStop(function() dbDisconnect(db_con))
 

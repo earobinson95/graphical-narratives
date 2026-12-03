@@ -20,46 +20,22 @@ DBI::dbExecute(db_con, "DROP TABLE IF EXISTS scroll_events")
 
 
 
+################################################################################
 
 
 
+library(DBI)
 
-
-
-
-
-
-# Connect to Database ----------------------------------------------------------
-filename      <- here::here("study_data.db")
-sqlite.driver <- dbDriver("SQLite")
-db_con        <- dbConnect(sqlite.driver, dbname = filename)
-
-# Users ------------------------------------------------------------------------
-users <- dbReadTable(db_con,"users")
-scroll_events <- dbReadTable(db_con,"scroll_events")
-covariates <- dbReadTable(db_con,"covariates")
-
-# setup original data
-users <- tibble("prolific_id"       = NA,
-                "nick_name"         = NA,
-                "study_start_time"  = NA,
-                "age"               = NA,
-                "gender"            = NA,
-                "academic_study"    = NA,
-                "stem_related"      = NA,
-                "recruited"         = NA
+db_con <- dbConnect(
+  RPostgres::Postgres(),
+  host     = "graphical-narratives.ctuw0usqozmq.us-east-2.rds.amazonaws.com",
+  port     = 5432,
+  dbname   = "study",
+  user     = "fbbgarciathesis",
+  password = rstudioapi::askForPassword("Database password"),
+  sslmode  = "require"
 )
 
-# clear participant information
-users <- users[0,]
+dbGetQuery(db_con, "select version()")
 
-# replace in db
-dbRemoveTable(db_con, "users")
-dbWriteTable(db_con, "users", users, overwrite = T)
-
-# double check
-users <- dbReadTable(db_con,"users")
-users
-
-# Disconnect from Database -----------------------------------------------------
 dbDisconnect(db_con)
