@@ -7,11 +7,11 @@ library(DBI)
 
 db_con <- dbConnect(
   RPostgres::Postgres(),
-  host     = "graphical-narratives.ctuw0usqozmq.us-east-2.rds.amazonaws.com",
-  port     = 5432,
-  dbname   = "study",
-  user     = "fbbgarciathesis",
-  password = rstudioapi::askForPassword("Database password"),
+  host     = Sys.getenv("DB_HOST"),
+  port     = as.integer(Sys.getenv("DB_PORT", "5432")),
+  dbname   = Sys.getenv("DB_NAME"),
+  user     = Sys.getenv("DB_USER"),
+  password = Sys.getenv("DB_PASSWORD"),
   sslmode  = "require"
 )
 
