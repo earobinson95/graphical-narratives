@@ -36,6 +36,13 @@ db_con <- dbConnect(
   sslmode  = "require"
 )
 
-dbGetQuery(db_con, "select version()")
+# dbGetQuery(db_con, "select version()")
+
+dbListTables(db_con)
+
+click_events <- dbReadTable(db_con,"click_events")
+demographics <- dbReadTable(db_con,"demographics")
+responses <- dbReadTable(db_con,"responses")
+scroll_events <- dbReadTable(db_con,"scroll_events")
 
 dbDisconnect(db_con)

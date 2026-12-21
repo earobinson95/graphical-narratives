@@ -46,4 +46,3 @@ create_schema(penguins_clean) |>
   add_scatterplot(c("Bill Length (mm)", "Bill Depth (mm)")) |>
   render()
 ```
-
