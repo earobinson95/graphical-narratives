@@ -11,7 +11,7 @@ format:
     echo: false
 ---
 
-The summer of 2019-2020 was one of Australia's most devastating bushfire seasons, known as the Black Summer. The fires burned over 17 million hectares of land, destroyed more than 3,000 homes, killed 33 people, and at least a billion animals [@filkov2020]. Understanding the conditions and characteristics of these fires is important for the prevention and detection of future bushfires. As part of these efforts, researchers compiled a dataset of 1,021 bushfires that burned between October 2019 and March 2020 in Victoria, Australia. The data describe the vegetation, weather conditions, proximity to human activity, and cause of each bushfire. Specific variables include:
+The summer of 2019-2020 was one of Australia's most devastating bushfire seasons, known as the Black Summer. The fires burned over 17 million hectares of land, destroyed more than 3,000 homes, took the lives of 33 people, and at least a billion animals [@filkov2020]. Understanding the conditions and characteristics of these fires is important for the prevention and detection of future bushfires. To help do so, researchers compiled a dataset of 1,021 bushfires that burned between October 2019 and March 2020 in Victoria, Australia. The data describe the vegetation, weather conditions, proximity to human activity, and cause of each bushfire. Specific variables include:
 
 - **Forest**: whether or not the bushfire occurred in a forest
 - **Average Rainfall, Previous 28 Days (mm)**: the average daily rainfall over the 28 days prior to the bushfire in millimeters
@@ -19,11 +19,11 @@ The summer of 2019-2020 was one of Australia's most devastating bushfire seasons
 - **Log Distance to CFA (m)**: the natural log of the bushfire's distance to the nearest County Fire Authority (CFA) station in meters
 - **Cause**: the predicted cause of the fire; either by lightning strike, accident, arson, or burning off (intentionally lighting fires to clear dry or excess vegetation)
 
-[@li2023; @mulgar_bushfires]
+[@li2023; @mulgar]
 
 ### Explore the data
 
-Click on a square, a bar, or drag a box around points to select bushfires in one plot and highlight the same bushfires in the others.
+Click on or drag a box around squares, bars, or points to select bushfires in one plot and highlight the same bushfires in the others.
 
 ```{r setup}
 
