@@ -189,8 +189,8 @@ function(input, output, session) {
     
     src <- switch(
       condition(),
-      author_driven = "penguins_closeread.html",
-      reader_driven = "penguins_plotscaper.html"
+      author_driven = "bushfires_author.html",
+      reader_driven = "bushfires_reader.html"
     )
     
     tags$iframe(
@@ -523,7 +523,7 @@ function(input, output, session) {
     # scrolling
     
     scroll <- Filter(
-      function(e) e$type %in% c("scroll", "section_enter", "section_exit"),
+      function(e) e$type %in% c("scroll", "view"),
       msg$events
     )
     
@@ -538,27 +538,31 @@ function(input, output, session) {
         y          = num(scroll, "y"),
         depth      = num(scroll, "depth"),
         scroller   = chr(scroll, "scroller"),
-        section_id = chr(scroll, "id"),
+        plot_id    = chr(scroll, "plot"),
+        text_id    = chr(scroll, "text"),
         dwell_ms   = num(scroll, "dwellMs"),
         at_end     = num(scroll, "atEnd"),
         stringsAsFactors = FALSE
       )
       
-      dbWriteTable(
-        db_con,
-        "scroll_events",
-        scroll_df,
-        append = TRUE,
-        row.names = FALSE
+      # a failed write is logged but never blocks the participant
+      tryCatch(
+        dbWriteTable(
+          db_con,
+          "scroll_events",
+          scroll_df,
+          append = TRUE,
+          row.names = FALSE
+        ),
+        error = function(e) {
+          message("scroll_events write failed: ", conditionMessage(e))
+        }
       )
     }
     
     # clicks
     
-    clicks <- Filter(
-      function(e) e$type %in% c("down", "up"),
-      msg$events
-    )
+    clicks <- Filter(function(e) e$type == "click", msg$events)
     
     if (length(clicks) > 0) {
       click_df <- data.frame(
@@ -566,43 +570,32 @@ function(input, output, session) {
         condition  = condition(),
         seq        = msg$seq,
         section    = chr(clicks, "section"),
-        type       = chr(clicks, "type"),
         t_ms       = num(clicks, "t"),
-        button     = num(clicks, "button"),
-        
-        in_cell = ifelse(
-          is.na(num(clicks, "inCell")),
-          num(clicks, "startedInCell"),
-          num(clicks, "inCell")
-        ),
-        
-        x  = num(clicks, "x"),
-        y  = num(clicks, "y"),
-        px = num(clicks, "px"),
-        py = num(clicks, "py"),
-        
-        cell_left = box(clicks, "cellRect", 1),
-        cell_top  = box(clicks, "cellRect", 2),
-        cell_w    = box(clicks, "cellRect", 3),
-        cell_h    = box(clicks, "cellRect", 4),
-        
-        inner_left = box(clicks, "innerRect", 1),
-        inner_top  = box(clicks, "innerRect", 2),
-        inner_w    = box(clicks, "innerRect", 3),
-        inner_h    = box(clicks, "innerRect", 4),
-        
-        tag      = chr(clicks, "tag"),
-        el_id    = chr(clicks, "id"),
-        el_class = chr(clicks, "cls"),
+        dur_ms     = num(clicks, "durMs"),
+        kind       = chr(clicks, "kind"),
+        plot       = chr(clicks, "plot"),
+        elements   = chr(clicks, "elements"),
+        labels     = chr(clicks, "labels"),
+        n_elements = num(clicks, "nElements"),
+        n_selected = num(clicks, "nSelected"),
+        box_x0     = box(clicks, "box", 1),
+        box_y0     = box(clicks, "box", 2),
+        box_x1     = box(clicks, "box", 3),
+        box_y1     = box(clicks, "box", 4),
         stringsAsFactors = FALSE
       )
       
-      dbWriteTable(
-        db_con,
-        "click_events",
-        click_df,
-        append = TRUE,
-        row.names = FALSE
+      tryCatch(
+        dbWriteTable(
+          db_con,
+          "click_events",
+          click_df,
+          append = TRUE,
+          row.names = FALSE
+        ),
+        error = function(e) {
+          message("click_events write failed: ", conditionMessage(e))
+        }
       )
     }
     

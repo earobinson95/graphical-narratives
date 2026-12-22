@@ -37,12 +37,20 @@ db_con <- dbConnect(
 )
 
 # dbGetQuery(db_con, "select version()")
-
-dbListTables(db_con)
+# dbListTables(db_con)
 
 click_events <- dbReadTable(db_con,"click_events")
 demographics <- dbReadTable(db_con,"demographics")
 responses <- dbReadTable(db_con,"responses")
 scroll_events <- dbReadTable(db_con,"scroll_events")
+
+# DBI::dbExecute(db_con, "DROP TABLE IF EXISTS click_events")
+# DBI::dbExecute(db_con, "DROP TABLE IF EXISTS demographics")
+# DBI::dbExecute(db_con, "DROP TABLE IF EXISTS responses")
+# DBI::dbExecute(db_con, "DROP TABLE IF EXISTS scroll_events")
+
+# dbGetQuery(db_con, "
+#   SELECT type, COUNT(*) AS n, COUNT(plot_id) AS with_plot, COUNT(text_id) AS with_text
+#   FROM scroll_events GROUP BY type")
 
 dbDisconnect(db_con)

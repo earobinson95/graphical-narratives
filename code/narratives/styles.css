@@ -1,13 +1,31 @@
-/* Disable opacity transitions on Closeread stickies */
-.cr-section .sticky {
-  transition: none !important;
+/* Keep sticky plots layered on top of one another */
+.cr-section .sticky-col-stack {
+  display: grid;
 }
 
+.cr-section .sticky {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s ease-in-out !important;
+}
 .spaced-heading {
   margin-top: 3rem;
   margin-bottom: 3rem;
 }
 
+.cr-section .narrative-col {
+  padding-left: 2rem;
+}
+
 a {
   color: #2078b3;
+}
+
+/* Add space around plots in Closeread sticky sections */
+.sticky {
+  padding: 2rem;
+}
+
+.sticky .cell-output-display {
+  max-width: 90%;
+  margin: 0 auto;
 }

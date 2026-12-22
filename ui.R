@@ -24,8 +24,6 @@ likert_matrix <- function(questions, labels, title = NULL) {
       )
     },
     
-    p("For each statement below, please select the response that best reflects your level of agreement."),
-    
     tags$div(
       class = "likert-scroll",
       
@@ -191,7 +189,7 @@ navbarPage(
           width = "100%"
         ),
         
-        actionButton("begin_exp", "Begin Experiment", class = "btn btn-info")
+        actionButton("begin_exp", "Begin", class = "btn btn-info")
       ),
       
       column(
@@ -251,7 +249,7 @@ navbarPage(
     tags$br(),
     
     likert_matrix(
-      title = "Need for Cognition",
+      title = "For each statement below, please select the response that best reflects your level of agreement.",
       questions = c(
         nfc_1 = "I prefer complex to simple problems.",
         nfc_2 = "I like to have the responsibility of handling a situation that requires a lot of thinking.",
@@ -266,12 +264,12 @@ navbarPage(
     tags$br(),
     
     likert_matrix(
-      title = "General Trust Disposition",
+      title = "For each statement below, please select the response that best reflects your level of agreement.",
       questions = c(
-        gtd_1 = "Have a good word for everyone.",
-        gtd_2 = "Retreat from others.",
-        gtd_3 = "Avoid contacts with others.",
-        gtd_4 = "Respect others."
+        gtd_1 = "I have a good word for everyone.",
+        gtd_2 = "I retreat from others.",
+        gtd_3 = "I avoid contacts with others.",
+        gtd_4 = "I respect others."
       ),
       labels = labels_6
     ),
@@ -289,6 +287,7 @@ navbarPage(
     
     tabsetPanel(
       id = "study_subtabs",
+      type = "hidden", 
       
       tabPanel("Explore",       value = "explore-tab"),
       tabPanel("Takeaways",     value = "takeaways-tab"),
@@ -301,7 +300,7 @@ navbarPage(
         tags$br(),
         
         likert_matrix(
-          title = "Trust",
+          title = "For each statement below, please select the response that best reflects your level of agreement.",
           questions = c(
             tr_1 = "I am familiar with the topic or data this visualization presents.",
             tr_2 = "I understand what this visualization is trying to tell me.",
@@ -313,7 +312,7 @@ navbarPage(
         ),
         
         shinyjs::disabled(
-          actionButton("finish_exp", "Submit", class = "btn btn-info")
+          actionButton("finish_exp", "Finish", class = "btn btn-info")
         )
       )
     ),
