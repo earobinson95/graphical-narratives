@@ -5,6 +5,7 @@ format:
     css: styles.css
     embed-resources: true
     include-after-body: tracker_author.html
+    anchor-sections: false
     cr-style:
       narrative-background-color-sidebar: "#FFFFFF"
       section-background-color: "#FFFFFF"
@@ -107,18 +108,22 @@ month_axis <- format(as.Date(paste0(levels(df$Month), "-01")), "%b\n%Y")
 
 df_fluct |>
   ggplot() +
-  geom_tile(aes(x = mi, y = fi, width = side, height = side),
-            fill = base_col, 
+  geom_tile(aes(x = mi, y = fi, 
+                width = side, height = side,
+                fill = n),
             alpha = base_alpha) +
+  scale_fill_gradient(low = "grey90", high = base_col) +
   scale_x_continuous(breaks = 1:k_month, labels = month_axis) +
   scale_y_continuous(breaks = 1:2, labels = levels(df$Forest)) +
   coord_fixed(ratio = 1, 
               xlim = c(0.5, k_month + 0.5), 
               ylim = c(0.5, 2.5)) +
   labs(x = "Month", 
-       y = "Forest") +
+       y = "Forest",
+       fill = "Number of\nBushfires") +
   plot_theme +
-  theme(panel.grid = element_blank())
+  theme(panel.grid = element_blank(),
+        legend.position = "none")
 
 ```
 :::
@@ -139,12 +144,11 @@ month_axis <- format(as.Date(paste0(levels(df$Month), "-01")), "%b\n%Y")
 
 df_fluct |>
   ggplot() +
+  geom_tile(aes(x = mi, y = fi, width = side, height = side, fill = n)) +
   geom_tile(data = \(d) dplyr::filter(d, Forest == "Yes"),
             aes(x = mi, y = fi, width = side, height = side),
             fill = hi_col) +
-  geom_tile(data = \(d) dplyr::filter(d, Forest == "No"),
-            aes(x = mi, y = fi, width = side, height = side),
-            fill = base_col) +
+  scale_fill_gradient(low = "grey90", high = base_col) +
   scale_x_continuous(breaks = 1:k_month, labels = month_axis) +
   scale_y_continuous(breaks = 1:2, labels = levels(df$Forest)) +
   coord_fixed(ratio = 1, 
@@ -153,7 +157,8 @@ df_fluct |>
   labs(x = "Month", 
        y = "Forest") +
   plot_theme +
-  theme(panel.grid = element_blank())
+  theme(panel.grid = element_blank(),
+        legend.position = "None")
 
 ```
 :::
@@ -174,11 +179,11 @@ month_axis <- format(as.Date(paste0(levels(df$Month), "-01")), "%b\n%Y")
 
 df_fluct |>
   ggplot() +
-  geom_tile(aes(x = mi, y = fi, width = side, height = side),
-            fill = base_col) +
+  geom_tile(aes(x = mi, y = fi, width = side, height = side, fill = n)) +
   geom_tile(data = \(d) dplyr::filter(d, Forest == "Yes" & (Month == "2019-12" | Month == "2020-01")),
             aes(x = mi, y = fi, width = side, height = side),
             fill = hi_col) +
+  scale_fill_gradient(low = "grey90", high = base_col) +
   scale_x_continuous(breaks = 1:k_month, labels = month_axis) +
   scale_y_continuous(breaks = 1:2, labels = levels(df$Forest)) +
   coord_fixed(ratio = 1, 
@@ -187,7 +192,8 @@ df_fluct |>
   labs(x = "Month", 
        y = "Forest") +
   plot_theme +
-  theme(panel.grid = element_blank())
+  theme(panel.grid = element_blank(),
+        legend.position = "none")
 
 ```
 :::
@@ -258,12 +264,11 @@ However, there was a sudden large number of bushfires outside of forests at the 
 
 df_fluct |>
   ggplot() +
+  geom_tile(aes(x = mi, y = fi, width = side, height = side, fill = n)) +
   geom_tile(data = \(d) dplyr::filter(d, Forest == "No" & Month == "2020-03"),
             aes(x = mi, y = fi, width = side, height = side),
             fill = hi_col) +
-  geom_tile(data = \(d) dplyr::filter(d, Forest == "Yes" | Month != "2020-03"),
-            aes(x = mi, y = fi, width = side, height = side),
-            fill = base_col) +
+  scale_fill_gradient(low = "grey90", high = base_col) +
   scale_x_continuous(breaks = 1:k_month, labels = month_axis) +
   scale_y_continuous(breaks = 1:2, labels = levels(df$Forest)) +
   coord_fixed(ratio = 1, 
@@ -272,7 +277,8 @@ df_fluct |>
   labs(x = "Month", 
        y = "Forest") +
   plot_theme +
-  theme(panel.grid = element_blank())
+  theme(panel.grid = element_blank(),
+        legend.position = "none")
 
 ```
 :::
@@ -296,8 +302,32 @@ df |>
              shape = 16) +
     labs(x = "Log Distance to Road (m)",
        y = "Log Distance to CFA (m)") +
-  scale_x_continuous(breaks = c(1, 3, 5, 7, 9)) +
-  plot_theme
+  plot_theme +
+  scale_x_continuous(limits = c(-1,11),
+                     breaks = -1:11,
+                     labels = c("-1",
+                                "","1","","3","",
+                                "5","","7","","9","",
+                                "Farther")) +
+  scale_y_continuous(limits = c(6,11),
+                     breaks = 6:11,
+                     labels = c("6",
+                                "7","8","9","10",
+                                "Farther")) +
+  coord_cartesian(xlim = c(-1, 11),
+                  ylim = c(6, 11),
+                  clip = "off") +
+  annotate("text",
+           x = -1,
+           y = 6,
+           label = "Closer",
+           hjust = 1.6,
+           vjust = 2.6,
+           size = 4.25,
+           color = "grey30") +
+  plot_theme +
+  theme(panel.grid.minor = element_blank())
+
 
 ```
 :::

@@ -7,6 +7,7 @@ format:
     messages: false
     warning: false
     echo: false
+    anchor-sections: false
 ---
 
 On the next page, you will be introduced to a dataset and shown a visual display that allows you to data. You will also be provided with a notepad to keep track of your thoughts as you interact with the display.

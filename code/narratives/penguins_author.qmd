@@ -4,6 +4,7 @@ format:
   closeread-html:
     css: styles.css
     embed-resources: true
+    anchor-sections: false
     cr-style:
       narrative-background-color-sidebar: "#FFFFFF"
       section-background-color: "#FFFFFF"
