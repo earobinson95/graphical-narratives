@@ -1,0 +1,9 @@
+project:
+  output-dir: ../../www
+  render:
+    - bushfires_author.qmd
+    - bushfires_reader.qmd
+    - instructions_author.qmd
+    - instructions_reader.qmd
+    - penguins_author.qmd
+    - penguins_reader.qmd

@@ -71,6 +71,8 @@ nav_lock_js <- '
 })();
 '
 
+DEV_NAV <- FALSE
+
 # ------ #
 # Server #
 # ------ #
@@ -90,10 +92,10 @@ function(input, output, session) {
     updateTabsetPanel(session, "study_subtabs", selected = tab)
   }
   
-  shinyjs::runjs(nav_lock_js)
+  if (!DEV_NAV) shinyjs::runjs(nav_lock_js)
   
   observeEvent(input$inNavBar, {
-    if (is.null(main_tab())) {
+    if (DEV_NAV || is.null(main_tab())) {
       main_tab(input$inNavBar)
     } else if (!identical(input$inNavBar, main_tab())) {
       updateTabsetPanel(session, "inNavBar", selected = main_tab())
@@ -101,7 +103,7 @@ function(input, output, session) {
   })
   
   observeEvent(input$study_subtabs, {
-    if (is.null(sub_tab())) {
+    if (DEV_NAV || is.null(sub_tab())) {
       sub_tab(input$study_subtabs)
     } else if (!identical(input$study_subtabs, sub_tab())) {
       updateTabsetPanel(session, "study_subtabs", selected = sub_tab())
@@ -122,6 +124,46 @@ function(input, output, session) {
   submission_started  <- reactiveVal(FALSE)
   saved_comprehension <- reactiveVal(NULL)
   comprehension_submitted <- reactiveVal(FALSE)
+  
+  # -------- #
+  # Dev only #
+  # -------- #
+  
+  if (DEV_NAV) {
+    condition("reader_driven")   # or "author_driven"
+    instructions_done(TRUE)
+    
+    # floating menu for the hidden study subtabs
+    insertUI(
+      selector = "body",
+      where    = "beforeEnd",
+      ui = tags$div(
+        style = "position:fixed; bottom:10px; right:10px; z-index:2000;
+                 background:#fff; border:2px dashed #F58518; padding:10px;",
+        radioButtons(
+          "dev_subtab",
+          "Study subtab (dev)",
+          choices = c(
+            "Instructions"  = "instruction-tab",
+            "Explore"       = "explore-tab",
+            "Takeaways"     = "takeaways-tab",
+            "Comprehension" = "comprehension-tab",
+            "Trust"         = "trust-tab"
+          )
+        )
+      )
+    )
+    
+    observeEvent(input$dev_subtab, {
+      go_main("study-tab")
+      go_sub(input$dev_subtab)
+    }, ignoreInit = TRUE)
+    
+    # keep the menu in step with the Next buttons
+    observeEvent(sub_tab(), {
+      updateRadioButtons(session, "dev_subtab", selected = sub_tab())
+    })
+  }
   
   # ---------------- #
   # Informed Consent #
@@ -199,13 +241,13 @@ function(input, output, session) {
   
   output$instructions <- renderUI({
     req(condition())
-
+    
     src <- switch(
       condition(),
       author_driven = "instructions_author.md",
       reader_driven = "instructions_reader.md"
     )
-
+    
     includeMarkdown(file.path("www", src))
   })
   
@@ -226,10 +268,10 @@ function(input, output, session) {
       id    = "study_iframe",
       src   = src,
       style = "width:100%; height:80vh; border:none;",
+      # set the section once the page has loaded
       onload = "var t = this.contentWindow.Tracker;
                 if (t && t.setSection) t.setSection('explore');"
     )
-    
   })
   
   observeEvent(sub_tab(), {

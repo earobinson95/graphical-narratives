@@ -351,7 +351,7 @@ navbarPage(
         value = "instruction-tab",
         
         uiOutput("instructions"),
-        actionButton("next_instructions", "Next", class = "btn btn-info")
+        actionButton("next_instructions", "Continue", class = "btn btn-info")
       ),
       
       tabPanel("Explore",       value = "explore-tab"),
